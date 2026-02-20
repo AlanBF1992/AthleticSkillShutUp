@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37012.4 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AthleticSkillShutUp", "AthleticSkillShutUp\AthleticSkillShutUp.csproj", "{BCE4F669-7604-4D2A-B5C0-6F01B86C4607}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomSkillSilencer", "CustomSkillSilencer\CustomSkillSilencer.csproj", "{BCE4F669-7604-4D2A-B5C0-6F01B86C4607}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
