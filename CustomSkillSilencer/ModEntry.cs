@@ -14,19 +14,6 @@ namespace CustomSkillSilencer
             LogMonitor = Monitor;
             Harmony harmony = new(ModManifest.UniqueID);
 
-            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                Type? logType = assembly.GetType("MoonShared.Attributes.Log");
-                if (logType != null)
-                {
-                    MethodInfo? debugMethod = logType.GetMethod("Debug");
-                    if (debugMethod is not null)
-                    {
-                        Console.WriteLine("Acá aparece compare: " + assembly.FullName);
-                    }
-                }
-            }
-
             if (helper.ModRegistry.IsLoaded("moonslime.AthleticSkill"))
             {
                 harmony.Patch(

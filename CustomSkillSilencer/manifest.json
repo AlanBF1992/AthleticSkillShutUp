@@ -1,7 +1,7 @@
 {
   "Name": "Custom Skill Silencer",
   "Author": "AlanBF",
-  "Version": "1.0.1",
+  "Version": "1.0.2",
   "Description": "Stop Custom Skills Aggresive Logging",
   "UniqueID": "AlanBF.CustomSkillSilencer",
   "EntryDll": "CustomSkillSilencer.dll",
