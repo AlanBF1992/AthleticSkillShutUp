@@ -37,8 +37,8 @@ namespace CustomSkillSilencer
         {
             try
             {
-                Assembly archAssembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "AthleticSkill")!;
-                Type logType = archAssembly.GetType("MoonShared.Attributes.Log")!;
+                Assembly assembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "AthleticSkill")!;
+                Type logType = assembly.GetType("MoonShared.Attributes.Log")!;
 
                 MethodInfo DebugInfo = AccessTools.Method(logType, "Debug");
                 MethodInfo TraceInfo = AccessTools.Method(logType, "Trace");
