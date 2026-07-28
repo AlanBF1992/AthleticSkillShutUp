@@ -9,6 +9,7 @@ namespace CustomSkillSilencer
     {
         /// <summary>Monitoring and logging for the mod.</summary>
         public static IMonitor LogMonitor { get; internal set; } = null!;
+
         public override void Entry(IModHelper helper)
         {
             LogMonitor = Monitor;
@@ -21,15 +22,6 @@ namespace CustomSkillSilencer
                     transpiler: new HarmonyMethod(typeof(ModEntry), nameof(ToolExpPatchPostfixTranspiler))
                 );
                 LogMonitor.Log("Athletic Skill Silenced", LogLevel.Info);
-            }
-
-            if (helper.ModRegistry.IsLoaded("moonslime.LuckSkill"))
-            {
-                harmony.Patch(
-                    original: AccessTools.Method("LuckSkill.Core.Events:TimeChanged"),
-                    transpiler: new HarmonyMethod(typeof(ModEntry), nameof(TimeChangedTranspiler))
-                );
-                LogMonitor.Log("Luck Skill Silenced", LogLevel.Info);
             }
         }
 
@@ -55,32 +47,6 @@ namespace CustomSkillSilencer
             catch (Exception ex)
             {
                 LogMonitor.Log($"Failed in {nameof(ToolExpPatchPostfixTranspiler)}:\n{ex}", LogLevel.Error);
-                return instructions;
-            }
-        }
-
-        private static IEnumerable<CodeInstruction> TimeChangedTranspiler(IEnumerable<CodeInstruction> instructions)
-        {
-            try
-            {
-                Assembly archAssembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "LuckSkill")!;
-                Type logType = archAssembly.GetType("MoonShared.Attributes.Log")!;
-
-                MethodInfo DebugInfo = AccessTools.Method(logType, "Debug");
-                MethodInfo TraceInfo = AccessTools.Method(logType, "Trace");
-
-                CodeMatcher matcher = new(instructions);
-
-                while (matcher.MatchStartForward(new CodeMatch(OpCodes.Call, DebugInfo)).Remaining > 0)
-                {
-                    matcher.SetOperandAndAdvance(TraceInfo);
-                }
-
-                return matcher.InstructionEnumeration();
-            }
-            catch (Exception ex)
-            {
-                LogMonitor.Log($"Failed in {nameof(TimeChangedTranspiler)}:\n{ex}", LogLevel.Error);
                 return instructions;
             }
         }

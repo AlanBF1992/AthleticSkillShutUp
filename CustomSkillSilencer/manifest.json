@@ -1,7 +1,7 @@
 {
   "Name": "Custom Skill Silencer",
   "Author": "AlanBF",
-  "Version": "1.0.2",
+  "Version": "1.0.3",
   "Description": "Stop Custom Skills Aggresive Logging",
   "UniqueID": "AlanBF.CustomSkillSilencer",
   "EntryDll": "CustomSkillSilencer.dll",
@@ -11,11 +11,6 @@
     {
       "UniqueID": "moonslime.AthleticSkill",
       "MinimumVersion": "1.3.0",
-      "IsRequired": false
-    },
-    {
-      "UniqueID": "moonslime.LuckSkill",
-      "MinimumVersion": "1.5.0",
       "IsRequired": false
     }
   ]
